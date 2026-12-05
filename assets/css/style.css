@@ -1,102 +1,115 @@
-/* Import font Inter biar makin tajam */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+/* Import font Inter dengan bobot tebal biar judulnya setegas Mobbin */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 :root {
-  --accent: #4f46e5;
-  --accent-hover: #4338ca;
-  --sidebar-bg: #0f172a;
-  --sidebar-text: #cbd5e1;
+  --bg-pure: #ffffff;
+  --bg-subtle: #f7f7f8;
+  --text-black: #0a0a0a;
+  --text-muted: #71717a;
+  --border-hairline: #e5e5e5;
 }
 
-/* 1. Background utama dengan nuansa gradasi modern (nggak polos putih) */
+/* 1. Kanvas Putih Bersih & Tipografi Tajam */
 body {
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  background-color: #f1f5f9;
-  background-image: 
-    radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.12) 0px, transparent 50%),
-    radial-gradient(at 100% 0%, rgba(14, 165, 233, 0.10) 0px, transparent 50%);
-  background-attachment: fixed;
-  color: #0f172a;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  background-color: var(--bg-pure) !important;
+  background-image: none !important;
+  color: var(--text-black) !important;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* 2. Sidebar langsung berubah jadi Dark Navy elegan */
+/* 2. Judul Besar, Tebal, & Rapat ala Mobbin */
+h1, h2, h3 {
+  color: var(--text-black) !important;
+  letter-spacing: -0.035em !important;
+  font-weight: 700 !important;
+}
+
+h1 {
+  letter-spacing: -0.045em !important;
+  line-height: 1.1 !important;
+}
+
+/* 3. Sidebar Putih Minimalis dengan Garis Tipis */
 aside {
-  background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%) !important;
-  border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
-  color: var(--sidebar-text) !important;
-}
-
-aside h1, aside h2, aside h3 {
-  color: #ffffff !important;
+  background: var(--bg-pure) !important;
+  border-right: 1px solid var(--border-hairline) !important;
+  color: var(--text-muted) !important;
 }
 
 aside a, aside nav button {
-  color: var(--sidebar-text) !important;
-  border-radius: 10px !important;
-  transition: all 0.2s ease !important;
+  color: var(--text-muted) !important;
+  font-weight: 500 !important;
+  border-radius: 9999px !important; /* Bentuk kapsul */
+  transition: background-color 0.15s ease, color 0.15s ease !important;
 }
 
 aside a:hover, aside nav button:hover {
-  background-color: rgba(255, 255, 255, 0.08) !important;
-  color: #ffffff !important;
-  transform: translateX(4px);
+  background-color: var(--bg-subtle) !important;
+  color: var(--text-black) !important;
+  transform: none !important;
 }
 
-/* Menu yang lagi aktif di sidebar jadi nyala (Indigo Glow) */
+/* Menu Aktif: Hitam Pekat & Tegas */
 aside a.active,
 aside [class*="bg-blue"],
 aside [class*="bg-indigo"] {
-  background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%) !important;
+  background: var(--text-black) !important;
   color: #ffffff !important;
   font-weight: 600 !important;
-  box-shadow: 0 4px 14px rgba(79, 70, 229, 0.4) !important;
+  box-shadow: none !important;
 }
 
-/* 3. Animasi halus tiap kali buka/pindah halaman */
-main {
-  animation: fadeSlideUp 0.35s ease-out;
+/* 4. Tombol Kapsul Hitam (seperti tombol "Join for free" di Mobbin) */
+main button,
+.btn-primary {
+  background-color: var(--text-black) !important;
+  color: #ffffff !important;
+  border: 1px solid var(--text-black) !important;
+  border-radius: 9999px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+  padding-left: 20px !important;
+  padding-right: 20px !important;
+  box-shadow: none !important;
+  transition: opacity 0.15s ease, transform 0.15s ease !important;
 }
 
-@keyframes fadeSlideUp {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+main button:hover,
+.btn-primary:hover {
+  opacity: 0.85 !important;
+  transform: translateY(-1px);
+  box-shadow: none !important;
 }
 
-/* 4. Input & Dropdown lebih rapi dengan efek glow pas diklik */
+main button:active {
+  transform: scale(0.97);
+}
+
+/* 5. Kotak Input & Dropdown Minimalis */
 input, select, textarea {
-  border-radius: 10px !important;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+  background-color: var(--bg-pure) !important;
+  border: 1px solid var(--border-hairline) !important;
+  border-radius: 12px !important;
+  color: var(--text-black) !important;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease !important;
 }
 
 input:focus, select:focus, textarea:focus {
   outline: none !important;
-  border-color: var(--accent) !important;
-  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.18) !important;
+  border-color: var(--text-black) !important;
+  box-shadow: 0 0 0 3px rgba(10, 10, 10, 0.08) !important;
 }
 
-/* 5. Tombol terasa lebih "hidup" saat di-hover dan diklik */
-main button {
-  border-radius: 10px !important;
-  transition: transform 0.15s ease, box-shadow 0.2s ease, background-color 0.2s ease !important;
+/* 6. Kartu / Container dengan Sudut Melengkung Besar & Bersih */
+.dashboard-card,
+main [class*="rounded-"] {
+  border-color: var(--border-hairline) !important;
+  box-shadow: none !important;
 }
 
-main button:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 6px 16px -4px rgba(15, 23, 42, 0.15);
-}
-
-main button:active {
-  transform: scale(0.98);
-}
-
-/* 6. Scrollbar tipis & gelap khusus sidebar */
+/* 7. Scrollbar Super Tipis */
 .sidebar-scroll::-webkit-scrollbar {
   width: 4px;
 }
@@ -104,9 +117,9 @@ main button:active {
   background: transparent;
 }
 .sidebar-scroll::-webkit-scrollbar-thumb {
-  background-color: rgba(148, 163, 184, 0.3);
+  background-color: #e5e5e5;
   border-radius: 9999px;
 }
 .sidebar-scroll:hover::-webkit-scrollbar-thumb {
-  background-color: rgba(148, 163, 184, 0.6);
+  background-color: #a1a1aa;
 }
