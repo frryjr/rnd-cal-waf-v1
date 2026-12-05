@@ -46,31 +46,31 @@ function renderSVG(p, l) {
   let lines = '';
   for (let i = 1; i < p.n; i++) {
     const x = px + (w / p.n) * i;
-    lines += `<line x1="${x}" y1="${py}" x2="${x}" y2="${py + h}" stroke="#0F172A" stroke-width="1.3"/>`;
+    lines += `<line x1="${x}" y1="${py}" x2="${x}" y2="${py + h}" stroke="#0A0A0A" stroke-width="1.3"/>`;
   }
   if (p.m > 1) {
     for (let i = 0; i < p.n; i++)
       for (let j = 1; j < p.m; j++) {
         const x = px + (w / p.n) * i + (w / p.n / p.m) * j;
-        lines += `<line x1="${x}" y1="${py}" x2="${x}" y2="${py + h}" stroke="#2563EB" stroke-width="0.8" stroke-dasharray="3 3" opacity="0.6"/>`;
+        lines += `<line x1="${x}" y1="${py}" x2="${x}" y2="${py + h}" stroke="#737373" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.75"/>`;
       }
   }
   for (let i = 1; i < l.n; i++) {
     const y = py + (h / l.n) * i;
-    lines += `<line x1="${px}" y1="${y}" x2="${px + w}" y2="${y}" stroke="#0F172A" stroke-width="1.3"/>`;
+    lines += `<line x1="${px}" y1="${y}" x2="${px + w}" y2="${y}" stroke="#0A0A0A" stroke-width="1.3"/>`;
   }
   if (l.m > 1) {
     for (let i = 0; i < l.n; i++)
       for (let j = 1; j < l.m; j++) {
         const y = py + (h / l.n) * i + (h / l.n / l.m) * j;
-        lines += `<line x1="${px}" y1="${y}" x2="${px + w}" y2="${y}" stroke="#2563EB" stroke-width="0.8" stroke-dasharray="3 3" opacity="0.6"/>`;
+        lines += `<line x1="${px}" y1="${y}" x2="${px + w}" y2="${y}" stroke="#737373" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.75"/>`;
       }
   }
   document.getElementById('sheetSvg').innerHTML = `
-    <text x="${px + w / 2}" y="18" text-anchor="middle" fill="#334155" font-size="11" font-weight="600">497 mm (${p.n} blok @ ${fmt(p.blok)} mm${p.m > 1 ? ' ÷ ' + p.m : ''})</text>
-    <text x="16" y="${py + h / 2}" text-anchor="middle" fill="#334155" font-size="11" font-weight="600" transform="rotate(-90 16 ${py + h / 2})">348 mm (${l.n} potong)</text>
-    <rect x="${px}" y="${py}" width="${w}" height="${h}" fill="#FFF" stroke="#0F172A" stroke-width="1.5"/>
-    <rect x="${px}" y="${py}" width="${w / p.n / p.m}" height="${h / l.n / l.m}" fill="#2563EB" fill-opacity="0.18" stroke="#2563EB" stroke-width="1.2"/>
+    <text x="${px + w / 2}" y="18" text-anchor="middle" fill="#525252" font-family="Inter, sans-serif" font-size="11" font-weight="600">497 mm (${p.n} blok @ ${fmt(p.blok)} mm${p.m > 1 ? ' ÷ ' + p.m : ''})</text>
+    <text x="16" y="${py + h / 2}" text-anchor="middle" fill="#525252" font-family="Inter, sans-serif" font-size="11" font-weight="600" transform="rotate(-90 16 ${py + h / 2})">348 mm (${l.n} potong)</text>
+    <rect x="${px}" y="${py}" width="${w}" height="${h}" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.5"/>
+    <rect x="${px}" y="${py}" width="${w / p.n / p.m}" height="${h / l.n / l.m}" fill="#0A0A0A" fill-opacity="0.12" stroke="#0A0A0A" stroke-width="1.3"/>
     ${lines}
   `;
 }
@@ -79,15 +79,15 @@ function renderAlt(id, sisi, list, active) {
   document.getElementById(id).innerHTML = list.map(i => {
     const isAct = i.n === active.n && i.m === active.m;
     return `
-      <tr class="${isAct ? 'bg-blue-50/70' : ''}">
-        <td class="px-3 py-2 font-medium">${i.n}x ${i.m > 1 ? `(&divide;${i.m})` : ''}</td>
-        <td class="px-3 py-2 text-right text-slate-500">${fmt(i.blok)}</td>
-        <td class="px-3 py-2 text-right font-semibold">${fmt(i.final)}</td>
-        <td class="px-3 py-2 text-right text-slate-600">${fmtDiff(i.diff)}</td>
-        <td class="px-3 py-2 text-right">
+      <tr class="${isAct ? 'bg-neutral-100/80' : 'hover:bg-neutral-50 transition-colors'}">
+        <td class="px-3.5 py-2.5 font-medium text-neutral-950">${i.n}x ${i.m > 1 ? `(&divide;${i.m})` : ''}</td>
+        <td class="px-3.5 py-2.5 text-right text-neutral-500">${fmt(i.blok)}</td>
+        <td class="px-3.5 py-2.5 text-right font-semibold text-neutral-950">${fmt(i.final)}</td>
+        <td class="px-3.5 py-2.5 text-right text-neutral-600">${fmtDiff(i.diff)}</td>
+        <td class="px-3.5 py-2.5 text-right">
           ${isAct
-            ? '<span class="text-blue-700 font-semibold">Aktif</span>'
-            : `<button onclick="setOverride('${sisi}',${i.n},${i.m})" class="text-blue-700 hover:underline font-medium">Pilih</button>`}
+            ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-neutral-950 text-white text-[10px] font-medium">Aktif</span>'
+            : `<button onclick="setOverride('${sisi}',${i.n},${i.m})" class="text-neutral-600 hover:text-neutral-950 underline underline-offset-2 font-medium transition">Pilih</button>`}
         </td>
       </tr>`;
   }).join('');
