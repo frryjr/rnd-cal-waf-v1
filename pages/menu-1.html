@@ -3,45 +3,50 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kalkulator Wafer HBS — Dashboard</title>
+  <title>Kalkulator Wafer HBS — Dashboard Kerja</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/css/style.css" />
 </head>
-<body class="bg-slate-50 text-slate-900 antialiased min-h-screen">
+<body class="bg-neutral-50 text-neutral-950 antialiased min-h-screen font-['Inter',sans-serif]">
 
   <div id="sidebar-container" data-active="menu-1"></div>
 
   <div class="lg:pl-64">
-    <main class="max-w-2xl mx-auto py-6 px-4 space-y-4">
-      <!-- Header Ringkas -->
-      <header class="flex items-center justify-between">
+    <main class="max-w-3xl mx-auto py-8 px-4 sm:px-6 space-y-5">
+      
+      <!-- Header Ringkas ala Mobbin -->
+      <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2">
         <div>
-          <h1 class="text-lg font-bold tracking-tight">Kalkulator Wafer HBS</h1>
-          <p class="text-xs text-slate-500 tabular-nums">Sheet 497 &times; 348 mm &middot; Cutter 0,5 mm</p>
+          <div class="flex items-center gap-2">
+            <h1 class="text-xl font-semibold tracking-tight text-neutral-950">Kalkulator Wafer HBS</h1>
+            <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-neutral-200/70 text-neutral-600">Modul 1</span>
+          </div>
+          <p class="text-xs text-neutral-500 tabular-nums mt-1">Sheet 497 &times; 348 mm &middot; Cutter 0,5 mm</p>
         </div>
-        <button onclick="resetDefault()" class="text-xs font-medium text-slate-500 hover:text-blue-700 px-2.5 py-1.5 rounded-lg hover:bg-slate-200/60 transition">
+        <button onclick="resetDefault()" class="self-start sm:self-auto inline-flex items-center gap-1.5 text-xs font-medium text-neutral-600 hover:text-neutral-950 bg-white border border-neutral-200 hover:border-neutral-300 px-3 py-1.5 rounded-xl shadow-2xs active:scale-95 transition">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
           Reset
         </button>
       </header>
 
       <!-- Panel Input -->
-      <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-4 shadow-sm">
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+      <section class="bg-white rounded-2xl border border-neutral-200/80 p-5 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div>
-            <label for="targetPanjang" class="block text-xs font-medium text-slate-600 mb-1">Target Panjang (mm)</label>
+            <label for="targetPanjang" class="block text-[11px] font-medium text-neutral-500 mb-1.5">Target Panjang (mm)</label>
             <input type="text" inputmode="decimal" id="targetPanjang" value="20,00" autocomplete="off"
-              class="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold tabular-nums focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15" />
+              class="w-full rounded-xl bg-neutral-100/70 border border-transparent px-3.5 py-2.5 text-sm font-semibold text-neutral-950 tabular-nums focus:bg-white focus:border-neutral-950 focus:outline-none transition" />
           </div>
           <div>
-            <label for="targetLebar" class="block text-xs font-medium text-slate-600 mb-1">Target Lebar (mm)</label>
+            <label for="targetLebar" class="block text-[11px] font-medium text-neutral-500 mb-1.5">Target Lebar (mm)</label>
             <input type="text" inputmode="decimal" id="targetLebar" value="57,00" autocomplete="off"
-              class="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold tabular-nums focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15" />
+              class="w-full rounded-xl bg-neutral-100/70 border border-transparent px-3.5 py-2.5 text-sm font-semibold text-neutral-950 tabular-nums focus:bg-white focus:border-neutral-950 focus:outline-none transition" />
           </div>
           <div>
-            <label for="pembagiPanjang" class="block text-xs font-medium text-slate-600 mb-1">Pembagi Panjang</label>
+            <label for="pembagiPanjang" class="block text-[11px] font-medium text-neutral-500 mb-1.5">Pembagi Panjang</label>
             <select id="pembagiPanjang"
-              class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15">
+              class="w-full rounded-xl bg-neutral-100/70 border border-transparent px-3.5 py-2.5 text-sm font-medium text-neutral-950 focus:bg-white focus:border-neutral-950 focus:outline-none transition cursor-pointer">
               <option value="6" selected>Standar (&divide;6)</option>
               <option value="auto">Otomatis</option>
               <option value="1">Langsung (&divide;1)</option>
@@ -58,120 +63,66 @@
         </div>
 
         <!-- Preset Pill -->
-        <div class="flex flex-wrap items-center gap-1.5 pt-1">
-          <span class="text-[11px] text-slate-400 mr-1">Preset:</span>
-          <button onclick="applyPreset('20,00','57,00','6')" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-xs font-medium text-slate-600 transition">Default</button>
-          <button onclick="applyPreset('20,60','57,24','6')" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-xs font-medium text-slate-600 transition">WAFO8</button>
-          <button onclick="applyPreset('23,62','49,14','auto')" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-xs font-medium text-slate-600 transition">Alt 2A</button>
+        <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-neutral-100">
+          <span class="text-[11px] font-medium text-neutral-400 mr-1">Preset cepat:</span>
+          <button onclick="applyPreset('20,00','57,00','6')" class="px-3 py-1 rounded-full bg-neutral-100 hover:bg-neutral-950 hover:text-white text-xs font-medium text-neutral-600 transition">Default</button>
+          <button onclick="applyPreset('20,60','57,24','6')" class="px-3 py-1 rounded-full bg-neutral-100 hover:bg-neutral-950 hover:text-white text-xs font-medium text-neutral-600 transition">WAFO8</button>
+          <button onclick="applyPreset('23,62','49,14','auto')" class="px-3 py-1 rounded-full bg-neutral-100 hover:bg-neutral-950 hover:text-white text-xs font-medium text-neutral-600 transition">Alt 2A</button>
         </div>
 
-        <div id="errorBox" class="hidden rounded-lg bg-red-50 text-red-700 px-3 py-2 text-xs"></div>
-        <div id="manualBox" class="hidden rounded-lg bg-blue-50 text-blue-700 px-3 py-2 text-xs flex justify-between items-center">
-          <span>Mode pilihan manual aktif.</span>
-          <button onclick="clearOverrides()" class="font-semibold underline">Kembali ke Otomatis</button>
+        <div id="errorBox" class="hidden rounded-xl bg-red-50 border border-red-200/80 text-red-700 px-3.5 py-2.5 text-xs font-medium"></div>
+        <div id="manualBox" class="hidden rounded-xl bg-neutral-100 border border-neutral-200 text-neutral-800 px-3.5 py-2.5 text-xs flex justify-between items-center">
+          <span class="font-medium">Mode pilihan manual aktif.</span>
+          <button onclick="clearOverrides()" class="font-semibold text-neutral-950 underline underline-offset-2 hover:opacity-75">Kembali ke Otomatis</button>
         </div>
       </section>
 
       <!-- Panel Hasil Utama -->
-      <section class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
-        <div class="p-4 sm:p-5 bg-slate-900 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <section class="bg-white rounded-2xl border border-neutral-200/80 overflow-hidden">
+        <div class="p-5 sm:p-6 bg-neutral-950 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <p class="text-[11px] uppercase tracking-wider text-slate-400">Dimensi Final Estimasi</p>
-            <p id="outDimensi" class="text-2xl font-bold tabular-nums mt-0.5">20,60 &times; 57,42 mm</p>
+            <p class="text-[11px] font-medium uppercase tracking-wider text-neutral-400">Dimensi Final Estimasi</p>
+            <p id="outDimensi" class="text-2xl sm:text-3xl font-semibold tracking-tight tabular-nums mt-1">20,60 &times; 57,42 mm</p>
           </div>
-          <div class="flex sm:flex-col sm:items-end justify-between border-t sm:border-t-0 border-slate-700 pt-2 sm:pt-0">
-            <p id="outTotal" class="text-lg font-bold text-blue-400 tabular-nums">144 pcs / sheet</p>
-            <p id="outKonfig" class="text-xs text-slate-300 tabular-nums">4 potong (&divide;6) &times; 6 potong</p>
+          <div class="flex sm:flex-col sm:items-end justify-between border-t sm:border-t-0 border-neutral-800 pt-3 sm:pt-0 gap-1">
+            <span id="outTotal" class="inline-flex items-center px-3 py-1 rounded-full bg-white text-neutral-950 text-sm font-semibold tabular-nums">144 pcs / sheet</span>
+            <p id="outKonfig" class="text-xs text-neutral-400 tabular-nums mt-0.5">4 potong (&divide;6) &times; 6 potong</p>
           </div>
         </div>
 
-        <div class="divide-y divide-slate-100 text-sm">
-          <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+        <div class="divide-y divide-neutral-100 text-sm">
+          <div class="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <span class="font-semibold">Sisi Panjang</span>
-              <span class="text-xs text-slate-400 ml-1">(497 mm)</span>
-              <p id="detailPanjang" class="text-xs text-slate-500 tabular-nums mt-0.5"></p>
+              <span class="font-semibold text-neutral-950">Sisi Panjang</span>
+              <span class="text-xs text-neutral-400 ml-1">(497 mm)</span>
+              <p id="detailPanjang" class="text-xs text-neutral-500 tabular-nums mt-0.5"></p>
             </div>
-            <div class="flex items-center gap-3 tabular-nums">
-              <span id="finalPanjang" class="font-bold text-blue-700">20,60 mm</span>
-              <span id="diffPanjang" class="text-xs px-2 py-0.5 rounded bg-slate-100 text-slate-600">+0,60 mm</span>
+            <div class="flex items-center gap-2.5 tabular-nums">
+              <span id="finalPanjang" class="font-semibold text-neutral-950">20,60 mm</span>
+              <span id="diffPanjang" class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-neutral-100 text-neutral-600">+0,60 mm</span>
             </div>
           </div>
 
-          <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+          <div class="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <span class="font-semibold">Sisi Lebar</span>
-              <span class="text-xs text-slate-400 ml-1">(348 mm)</span>
-              <p id="detailLebar" class="text-xs text-slate-500 tabular-nums mt-0.5"></p>
+              <span class="font-semibold text-neutral-950">Sisi Lebar</span>
+              <span class="text-xs text-neutral-400 ml-1">(348 mm)</span>
+              <p id="detailLebar" class="text-xs text-neutral-500 tabular-nums mt-0.5"></p>
             </div>
-            <div class="flex items-center gap-3 tabular-nums">
-              <span id="finalLebar" class="font-bold text-blue-700">57,42 mm</span>
-              <span id="diffLebar" class="text-xs px-2 py-0.5 rounded bg-slate-100 text-slate-600">+0,42 mm</span>
+            <div class="flex items-center gap-2.5 tabular-nums">
+              <span id="finalLebar" class="font-semibold text-neutral-950">57,42 mm</span>
+              <span id="diffLebar" class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-neutral-100 text-neutral-600">+0,42 mm</span>
             </div>
           </div>
         </div>
       </section>
 
       <!-- Accordion 1: Skema Potong -->
-      <details class="bg-white rounded-2xl border border-slate-200 shadow-sm group" open>
-        <summary class="px-4 py-3.5 text-sm font-semibold cursor-pointer flex items-center justify-between select-none">
+      <details class="bg-white rounded-2xl border border-neutral-200/80 group" open>
+        <summary class="px-5 py-4 text-sm font-semibold text-neutral-950 cursor-pointer flex items-center justify-between select-none list-none">
           <span>Skema Potong (497 &times; 348 mm)</span>
-          <span class="text-xs text-slate-400 group-open:rotate-180 transition-transform">&#9662;</span>
+          <svg class="w-4 h-4 text-neutral-400 group-open:rotate-180 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
         </summary>
-        <div class="px-4 pb-4">
-          <div class="bg-slate-50 rounded-xl border border-slate-200 p-3 flex justify-center">
-            <svg id="sheetSvg" viewBox="0 0 560 400" class="w-full h-auto"></svg>
-          </div>
-        </div>
-      </details>
-
-      <!-- Accordion 2: Alternatif Terdekat -->
-      <details class="bg-white rounded-2xl border border-slate-200 shadow-sm group">
-        <summary class="px-4 py-3.5 text-sm font-semibold cursor-pointer flex items-center justify-between select-none">
-          <span>Alternatif Terdekat (Top 5)</span>
-          <span class="text-xs text-slate-400 group-open:rotate-180 transition-transform">&#9662;</span>
-        </summary>
-        <div class="px-4 pb-4 space-y-4">
-          <div>
-            <p class="text-xs font-semibold text-slate-500 mb-2">Sisi Panjang (497 mm)</p>
-            <div class="overflow-x-auto rounded-lg border border-slate-200">
-              <table class="w-full text-xs text-left tabular-nums">
-                <thead class="bg-slate-50 text-slate-500 border-b border-slate-200">
-                  <tr>
-                    <th class="px-3 py-2">Potong</th>
-                    <th class="px-3 py-2 text-right">Blok</th>
-                    <th class="px-3 py-2 text-right">Final</th>
-                    <th class="px-3 py-2 text-right">Selisih</th>
-                    <th class="px-3 py-2 text-right"></th>
-                  </tr>
-                </thead>
-                <tbody id="altPanjang" class="divide-y divide-slate-100"></tbody>
-              </table>
-            </div>
-          </div>
-          <div>
-            <p class="text-xs font-semibold text-slate-500 mb-2">Sisi Lebar (348 mm)</p>
-            <div class="overflow-x-auto rounded-lg border border-slate-200">
-              <table class="w-full text-xs text-left tabular-nums">
-                <thead class="bg-slate-50 text-slate-500 border-b border-slate-200">
-                  <tr>
-                    <th class="px-3 py-2">Potong</th>
-                    <th class="px-3 py-2 text-right">Blok</th>
-                    <th class="px-3 py-2 text-right">Final</th>
-                    <th class="px-3 py-2 text-right">Selisih</th>
-                    <th class="px-3 py-2 text-right"></th>
-                  </tr>
-                </thead>
-                <tbody id="altLebar" class="divide-y divide-slate-100"></tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      </details>
-    </main>
-  </div>
-
-  <script src="../assets/js/sidebar.js"></script>
-  <script src="../calculators/calc-menu-1.js"></script>
-</body>
-</html>
+        <div class="px-5 pb-5">
+          <div class="bg-neutral-50 rounded-xl border border-neutral-200/70 p-3 flex justify-center">
+            <svg id="sheetSvg" viewBox="0 0 560 400" class
